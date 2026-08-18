@@ -1,0 +1,53 @@
+{
+  "models": {
+    "effectiveness_classifier": {
+      "file": "effectiveness_classifier.pkl",
+      "type": "LightGBM Classifier",
+      "target": "effective (rating >= 7)",
+      "metrics": {
+        "accuracy": 0.838,
+        "f1": 0.8813,
+        "roc_auc": 0.909
+      }
+    },
+    "rating_regressor": {
+      "file": "rating_regressor.pkl",
+      "type": "LightGBM Regressor",
+      "target": "rating (1-10)",
+      "metrics": {
+        "mae": 1.7073,
+        "rmse": 2.23,
+        "r2": 0.5375
+      }
+    },
+    "recommender": {
+      "file": "recommender_data.pkl",
+      "type": "Hybrid (Bayesian evidence score + TF-IDF content similarity)",
+      "inputs": [
+        "condition (categorical)",
+        "free-text patient description (optional)"
+      ]
+    }
+  },
+  "preprocessing_artifacts": [
+    "tfidf_vectorizer.pkl",
+    "drug_encoder.pkl",
+    "condition_encoder.pkl"
+  ],
+  "feature_columns": [
+    "drug_id",
+    "condition_id",
+    "usefulCount",
+    "sentiment_compound",
+    "sentiment_pos",
+    "sentiment_neg",
+    "sentiment_neu",
+    "review_char_len",
+    "review_word_count",
+    "avg_rating",
+    "review_count",
+    "avg_useful",
+    "avg_sentiment",
+    "bayesian_score"
+  ]
+}
